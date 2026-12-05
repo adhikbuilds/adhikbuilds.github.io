@@ -93,7 +93,7 @@ footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
 <header>
   <p class="kicker">Platform &amp; AI infrastructure engineer · Bengaluru</p>
   <h1>I keep LLM platforms running in production, and fix the infrastructure underneath them.</h1>
-  <p class="lede">At <b>SeedlingLabs</b> I run the LLM gateway, Kubernetes clusters and CI/CD behind an AI developer platform. Upstream, I've had changes merged into <b>LLMKube</b> and <b>SpiceDB</b>.</p>
+  <p class="lede">At <b>SeedlingLabs</b> I run the LLM gateway, Kubernetes clusters and CI/CD behind an AI developer platform. Upstream, I've had changes merged into <b>LLMKube</b>, <b>SpiceDB</b> and <b>txtai</b>.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:adhikagarwal16@gmail.com">Email me</a>
     <a class="btn" href="https://github.com/adhikbuilds">GitHub</a>
@@ -103,7 +103,7 @@ footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
     <div class="fact"><div class="n">60→20</div><div class="l">minutes of main-branch CI, across 16,000+ tests</div></div>
     <div class="fact"><div class="n">1.31→1.36</div><div class="l">Kubernetes versions upgraded on 3 live EKS clusters</div></div>
     <div class="fact"><div class="n">4</div><div class="l">enterprise customers moved onto isolated stacks</div></div>
-    <div class="fact"><div class="n">2</div><div class="l">upstream PRs merged, in LLMKube and SpiceDB</div></div>
+    <div class="fact"><div class="n">3</div><div class="l">upstream PRs merged: LLMKube, SpiceDB, txtai</div></div>
   </div>
 </header>
 
@@ -119,11 +119,15 @@ footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
     <div class="meta"><span class="tag merged">merged</span>Zanzibar-style authorization database · Go</div>
     <p>On Postgres, CockroachDB and MySQL, a <code>ReadRelationships</code> client that went away while its query was still running could crash the whole server: the iterator passed the late query error to a consumer that had already stopped, and Go panicked. I fixed it with a regression test that reproduces the production panic, and followed up with a <a href="https://github.com/authzed/spicedb/pull/3559">PR</a> that records the dropped error on the trace span.</p>
   </div>
+  <div class="card">
+    <h3><a href="https://github.com/neuml/txtai/pull/1763">txtai: MCP server moved to FastMCP</a></h3>
+    <div class="meta"><span class="tag merged">merged</span>AI framework for semantic search and LLM workflows · Python</div>
+    <p>Replaced the fastapi-mcp integration with FastMCP over Streamable HTTP, so txtai's API endpoints are exposed as MCP tools, and forwarded the caller's bearer token so agent tool calls go through the same authorization as the API. Kept the project's 100% coverage requirement.</p>
+  </div>
 
   <h2 style="margin-top:36px">In review</h2>
   <table class="rev">
     <tr><td><a href="https://github.com/defilantech/LLMKube/pull/2638">LLMKube #2638</a></td><td>Namespace-scoped install: the operator watches only chosen namespaces, with per-namespace RBAC and webhooks.</td></tr>
-    <tr><td><a href="https://github.com/neuml/txtai/pull/1763">txtai #1763</a></td><td>Moves txtai's MCP server to FastMCP (Streamable HTTP) and forwards the caller's bearer token, so agent tool calls respect API authorization.</td></tr>
     <tr><td><a href="https://github.com/pipe-cd/pipecd/pull/7660">PipeCD #7660</a></td><td>Fixes a Live State page crash when the selected deploy target disappears after a refresh.</td></tr>
     <tr><td><a href="https://github.com/treeverse/lakeFS/pull/10620">lakeFS #10620</a></td><td><code>log --stop-at</code> with a path filter walked past the stop commit.</td></tr>
     <tr><td><a href="https://github.com/BerriAI/litellm/pull/52021">LiteLLM #52021</a></td><td>Streamed <code>/v1/responses</code> tool calls crashed the generic guardrail.</td></tr>
