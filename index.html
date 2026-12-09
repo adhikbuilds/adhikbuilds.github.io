@@ -3,184 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adhik Agarwal · Platform & AI infrastructure engineer</title>
-<meta name="description" content="Adhik Agarwal runs LLM gateways, Kubernetes and CI/CD in production, and contributes upstream to LLMKube, SpiceDB and other infrastructure projects.">
-<meta property="og:title" content="Adhik Agarwal · Platform & AI infrastructure engineer">
-<meta property="og:description" content="LLM gateways, Kubernetes and CI/CD in production. Merged upstream in LLMKube and SpiceDB.">
+<title>Adhik Agarwal · LLM infrastructure engineer</title>
+<meta name="description" content="Adhik Agarwal builds and runs LLM infrastructure: LLM gateways, Kubernetes, and open source in Go and Python.">
+<meta property="og:title" content="Adhik Agarwal · LLM infrastructure engineer">
+<meta property="og:description" content="LLM gateways and Kubernetes in production. 8 merged upstream PRs in LLMKube, SpiceDB and txtai.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310b981'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23051b12'>aa</text></svg>">
 <style>
-:root{
-  --bg:#0b0d10;--panel:#12151a;--line:#232830;--text:#e6e8eb;--muted:#9aa3ad;--accent:#34d399;--accent-ink:#051b12;--link:#7dd3fc;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-@media (prefers-color-scheme: light){
-  :root{--bg:#fbfbfa;--panel:#ffffff;--line:#e5e7eb;--text:#111418;--muted:#5b6470;--accent:#059669;--accent-ink:#fff;--link:#0369a1;}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-nav .brand{font-family:var(--mono);font-weight:700;color:var(--text)}
-nav .links a{color:var(--muted);margin-left:20px;font-size:14px}
-nav .links a:hover{color:var(--text);text-decoration:none}
-header{padding:88px 0 56px}
-.kicker{font-family:var(--mono);color:var(--accent);font-size:14px;margin:0 0 14px}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 0 20px;letter-spacing:-.02em}
-.lede{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 28px}
-.lede b{color:var(--text);font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-size:15px}
-.btn:hover{text-decoration:none;border-color:var(--muted)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:48px 0 0}
-.fact{background:var(--panel);padding:18px}
-.fact .n{font-family:var(--mono);font-size:24px;font-weight:700}
-.fact .l{color:var(--muted);font-size:13px;line-height:1.4}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 24px;font-weight:600}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:14px}
-.card h3{margin:0 0 4px;font-size:18px}
-.card .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:10px}
-.card p{margin:0;color:var(--text)}
-.tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
-.tag.merged{border-color:color-mix(in srgb,#a78bfa 60%,transparent);color:#a78bfa}
-.role{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.role h3{margin:0;font-size:20px}
-.role span{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.sub{color:var(--muted);margin:0 0 18px}
-ul.work{list-style:none;padding:0;margin:0}
-ul.work li{padding:12px 0 12px 22px;border-top:1px dashed var(--line);position:relative}
-ul.work li:first-child{border-top:0}
-ul.work li::before{content:"›";position:absolute;left:4px;color:var(--accent);font-family:var(--mono);font-weight:700}
-ul.work b{font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid .card{margin:0;display:flex;flex-direction:column}
-.grid .card p{flex:1;color:var(--muted);font-size:15px}
-.grid .card .links{margin-top:14px;font-family:var(--mono);font-size:13px}
-.grid .card .links a{margin-right:14px}
-table.rev{width:100%;border-collapse:collapse;font-size:15px}
-table.rev td{padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
-table.rev td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap;padding-right:18px;color:var(--muted)}
-.stack{display:grid;grid-template-columns:140px 1fr;gap:10px 18px}
-.stack dt{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
-.stack dd{margin:0}
-footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--muted)}
-footer h2{margin-bottom:12px}
-footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
-@media (max-width:720px){
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .grid{grid-template-columns:1fr}
-  nav .links a:not(:last-child){display:none}
-  .stack{grid-template-columns:1fr}
-  .stack dt{padding-top:10px}
-  table.rev td:first-child{white-space:normal;width:34%}
-  h1{overflow-wrap:anywhere}
-}
+:root{--bg:#0a0a0a;--card:#111;--line:#1f1f1f;--fg:#ededed;--mut:#8a8a8a;--acc:#10b981}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:760px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+nav b{font-weight:600}nav .l a{color:var(--mut);margin-left:20px;font-size:14px}nav .l a:hover{color:var(--fg)}
+.hero{padding:72px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:12px ui-monospace,Menlo,monospace;color:var(--acc);border:1px solid #10b98140;background:#10b98110;padding:4px 10px;border-radius:99px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:22px 0 16px;font-weight:650}
+h1 span{color:var(--mut)}
+.sub{color:var(--mut);font-size:17px;margin:0 0 28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:8px;border:1px solid var(--line);font-size:14px;transition:.15s}
+.btn:hover{border-color:#444}.btn.p{background:var(--fg);color:#000;border-color:var(--fg);font-weight:600}.btn.p:hover{opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 0}
+.stats div{background:var(--bg);padding:18px}.stats b{display:block;font-size:24px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:13px}
+h2{font:12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:72px 0 18px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.15s;display:flex;flex-direction:column}
+.card:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.card .h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card img{width:28px;height:28px;border-radius:7px}
+.card .n{font-weight:600}.card .lang{color:var(--mut);font-size:12px}
+.card p{margin:0 0 14px;font-size:14px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:11.5px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:6px;background:#1a1a1a;border:1px solid var(--line);color:#bbb}
+.chip.m{color:#a78bfa;border-color:#a78bfa40;background:#a78bfa10}
+a.chip:hover{color:var(--fg);border-color:#555}
+.rev{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--mut);font-size:13px}
+.job{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.job b{font-size:17px}.job span{color:var(--mut);font:13px ui-monospace,Menlo,monospace}
+.role{color:var(--mut);margin:2px 0 16px;font-size:14px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pt b{display:block;font-size:20px;letter-spacing:-.02em}.pt span{color:var(--mut);font-size:13.5px}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.proj .card p{margin-bottom:10px}
+footer{margin:80px 0 48px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:14px}
+footer a:hover{color:var(--fg)}
+.fade{animation:f .6s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media(max-width:700px){.grid,.proj,.pts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav .l a:not(:last-child){display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#">adhik.agarwal</a>
-  <div class="links"><a href="#oss">Open source</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-</div></nav>
+<div class="w">
+<nav><b>Adhik Agarwal</b><div class="l"><a href="#oss">Open source</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="mailto:adhikagarwal16@gmail.com">Contact</a></div></nav>
 
-<main class="wrap">
-<header>
-  <p class="kicker">Platform &amp; AI infrastructure engineer · Bengaluru</p>
-  <h1>I keep LLM platforms running in production, and fix the infrastructure underneath them.</h1>
-  <p class="lede">At <b>SeedlingLabs</b> I run the LLM gateway, Kubernetes clusters and CI/CD behind an AI developer platform. Upstream, I've had changes merged into <b>LLMKube</b>, <b>SpiceDB</b> and <b>txtai</b>.</p>
-  <div class="cta">
-    <a class="btn primary" href="mailto:adhikagarwal16@gmail.com">Email me</a>
-    <a class="btn" href="https://github.com/adhikbuilds">GitHub</a>
-    <a class="btn" href="https://www.credly.com/badges/f2c916f8-d1a1-48b5-b230-e42e7ab3898d">Claude Certified Architect</a>
-  </div>
-  <div class="facts">
-    <div class="fact"><div class="n">60→20</div><div class="l">minutes of main-branch CI, across 16,000+ tests</div></div>
-    <div class="fact"><div class="n">1.31→1.36</div><div class="l">Kubernetes versions upgraded on 3 live EKS clusters</div></div>
-    <div class="fact"><div class="n">4</div><div class="l">enterprise customers moved onto isolated stacks</div></div>
-    <div class="fact"><div class="n">8</div><div class="l">upstream PRs merged: LLMKube, SpiceDB, txtai</div></div>
-  </div>
-</header>
-
-<section id="oss">
-  <h2>Merged upstream</h2>
-  <div class="card">
-    <h3><a href="https://github.com/defilantech/LLMKube/pull/2637">LLMKube: hold cross-model swaps with <code>spec.swapDelay</code></a></h3>
-    <div class="meta"><span class="tag merged">merged</span>Kubernetes operator for LLM inference · Go · shipped in v0.11.0</div>
-    <p>A client that probed every model with a short timeout made the operator unload the loaded model for one nobody was waiting for, then swap straight back, which surfaced as router 499s. Model pools can now wait before unloading an idle model, and still start just one swap no matter how many requests are held. I agreed the design with the maintainer in the issue before writing it.</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://github.com/authzed/spicedb/pull/3521">SpiceDB: server crash when a client disconnects mid-query</a></h3>
-    <div class="meta"><span class="tag merged">merged</span>Zanzibar-style authorization database · Go</div>
-    <p>On Postgres, CockroachDB and MySQL, a <code>ReadRelationships</code> client that went away while its query was still running could crash the whole server: the iterator passed the late query error to a consumer that had already stopped, and Go panicked. I fixed it with a regression test that reproduces the production panic, and followed up with a merged <a href="https://github.com/authzed/spicedb/pull/3559">PR</a> that records the dropped error on the trace span.</p>
-  </div>
-  <div class="card">
-    <h3><a href="https://github.com/neuml/txtai/pull/1763">txtai: MCP server moved to FastMCP, then made usable by agents</a></h3>
-    <div class="meta"><span class="tag merged">merged</span>AI framework for semantic search and LLM workflows · Python</div>
-    <p>Replaced the fastapi-mcp integration with FastMCP over Streamable HTTP, so txtai's API endpoints are exposed as MCP tools, and forwarded the caller's bearer token so agent tool calls go through the same authorization as the API. Kept the project's 100% coverage requirement. Two follow-ups the maintainer approved from my proposal also merged: readable tool names, a setting that picks which endpoints become tools, and read-only/destructive hints (<a href="https://github.com/neuml/txtai/pull/1777">#1777</a>), and auth headers or a token from <code>MCP_TOKEN</code> for agents calling protected MCP servers (<a href="https://github.com/neuml/txtai/pull/1778">#1778</a>). Since then, the same tools are served over stdio for local AI clients (<a href="https://github.com/neuml/txtai/pull/1791">#1791</a>), and a <code>txtai://application</code> resource tells clients which index, pipelines, workflows and agents they're connected to (<a href="https://github.com/neuml/txtai/pull/1811">#1811</a>).</p>
-  </div>
-
-  <h2 style="margin-top:36px">In review</h2>
-  <table class="rev">
-    <tr><td><a href="https://github.com/neuml/txtai/pull/1805">txtai #1805</a></td><td>MCP tools return structured results, so a list stays a list, and declare their output type.</td></tr>
-    <tr><td><a href="https://github.com/defilantech/LLMKube/pull/2638">LLMKube #2638</a></td><td>Namespace-scoped install: the operator watches only chosen namespaces, with per-namespace RBAC and webhooks.</td></tr>
-    <tr><td><a href="https://github.com/pipe-cd/pipecd/pull/7660">PipeCD #7660</a></td><td>Fixes a Live State page crash when the selected deploy target disappears after a refresh.</td></tr>
-    <tr><td><a href="https://github.com/treeverse/lakeFS/pull/10620">lakeFS #10620</a></td><td><code>log --stop-at</code> with a path filter walked past the stop commit.</td></tr>
-    <tr><td><a href="https://github.com/BerriAI/litellm/pull/52021">LiteLLM #52021</a></td><td>Streamed <code>/v1/responses</code> tool calls crashed the generic guardrail.</td></tr>
-  </table>
+<section class="hero fade">
+<span class="tag"><i></i>Open to platform &amp; AI infrastructure roles</span>
+<h1>I build and run<br>LLM infrastructure.<br><span>Gateways · K8s · OSS</span></h1>
+<p class="sub">Platform engineer at SeedlingLabs, Bengaluru. Go and Python upstream.</p>
+<div class="btns">
+<a class="btn p" href="mailto:adhikagarwal16@gmail.com">Email me</a>
+<a class="btn" href="https://github.com/adhikbuilds">GitHub</a>
+<a class="btn" href="https://www.credly.com/badges/f2c916f8-d1a1-48b5-b230-e42e7ab3898d">Claude Certified Architect</a>
+</div>
 </section>
 
-<section id="work">
-  <h2>Work</h2>
-  <div class="role"><h3>SeedlingLabs</h3><span>Jul 2025 – present · Bengaluru</span></div>
-  <p class="sub">Software Engineer I, Platform (intern, then full-time). An AI developer platform, an AI test-automation product and edtech products on AWS.</p>
-  <ul class="work">
-    <li><b>LLM gateway.</b> Built multi-key load balancing and cross-provider failover for the LiteLLM gateway behind our AI coding tools and voice, and fixed a concurrency bug that let per-team budgets be overrun under load.</li>
-    <li><b>CI/CD.</b> Rebuilt a monorepo's CI: main-branch time down from about 60 to about 20 minutes across 16,000+ tests, 24 workflows consolidated into 14, keyless OIDC to AWS. Built continuous delivery to EKS and the product's first Terraform-managed staging environment.</li>
-    <li><b>Kubernetes.</b> Upgraded three production EKS clusters across five minor versions (1.31 → 1.36) with enterprise customers live and no data loss.</li>
-    <li><b>Tenant isolation.</b> Delivered dedicated compute and gateways for four enterprise customers, including a zero-loss migration of a live customer with a verified history backfill.</li>
-    <li><b>PostgreSQL.</b> Fixed a row-level-security migration that broke upgrades of existing databases while passing CI on fresh installs, and proved the final schema and policies were unchanged.</li>
-    <li><b>Security.</b> Owned remediation from an external penetration test and cloud security review, including an OWASP CRS web application firewall validated against 72 hours of replayed traffic.</li>
-  </ul>
-  <div class="role" style="margin-top:28px"><h3>Pranas.co</h3><span>May – Jul 2025 · remote</span></div>
-  <p class="sub" style="margin:0">Backend developer: Django REST APIs and Rust microservices for data processing.</p>
-</section>
+<div class="stats fade">
+<div><b>8</b><span>upstream PRs merged</span></div>
+<div><b>60→20</b><span>min CI, 16k+ tests</span></div>
+<div><b>3</b><span>EKS clusters upgraded live</span></div>
+<div><b>4</b><span>enterprise tenants isolated</span></div>
+</div>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="grid">
-    <div class="card"><h3>Solum</h3><div class="meta">Python · PostGIS · vector tiles</div><p>Land feasibility and development appraisal for Dubai: live plot records, setback geometry and residual land value, with all 100k+ city plots served as vector tiles.</p><div class="links"><a href="https://solum-city.vercel.app">live ↗</a><a href="https://github.com/adhikbuilds/solum">code</a></div></div>
-    <div class="card"><h3>HireLane</h3><div class="meta">TypeScript · Postgres RLS · LLM agent</div><p>Job board built from Greenhouse, Lever and Ashby APIs, plus an agent that drafts applications and flags what it must not guess. Explainable match scores and per-user LLM spend caps.</p><div class="links"><a href="https://github.com/adhikbuilds/hirelane">code</a></div></div>
-    <div class="card"><h3>WarmPath</h3><div class="meta">Next.js 15 · FastAPI</div><p>B2B outbound built on relationship graphs, with a FastAPI intelligence service for signals and AI-drafted warm intros.</p><div class="links"><a href="https://warmpath-eta.vercel.app">live ↗</a><a href="https://github.com/adhikbuilds/warmpath">code</a></div></div>
-    <div class="card"><h3>Roofline</h3><div class="meta">TypeScript · data pipeline</div><p>Rental-market explorer for Bangalore: deterministic ingestion and dedup, a fair-rent model, deal detection and commute comparison.</p><div class="links"><a href="https://github.com/adhikbuilds/roofline">code</a></div></div>
-  </div>
-</section>
+<h2 id="oss">Open source</h2>
+<div class="grid">
+<a class="card" href="https://github.com/defilantech/LLMKube/pull/2637">
+<div class="h"><img src="https://github.com/defilantech.png?size=56" alt=""><div><div class="n">LLMKube</div><div class="lang">K8s operator for LLMs · Go</div></div></div>
+<p>Stopped needless GPU model swaps. Shipped in v0.11.0.</p>
+<div class="chips"><span class="chip m">1 merged</span><span class="chip">#2637</span></div>
+</a>
+<a class="card" href="https://github.com/authzed/spicedb/pull/3521">
+<div class="h"><img src="https://github.com/authzed.png?size=56" alt=""><div><div class="n">SpiceDB</div><div class="lang">Authorization DB · Go</div></div></div>
+<p>Fixed a server-wide crash when a client disconnects mid-query.</p>
+<div class="chips"><span class="chip m">2 merged</span><span class="chip">#3521</span><span class="chip">#3559</span></div>
+</a>
+<a class="card" href="https://github.com/neuml/txtai/pulls?q=is%3Apr+author%3Aadhikbuilds">
+<div class="h"><img src="https://github.com/neuml.png?size=56" alt=""><div><div class="n">txtai</div><div class="lang">AI framework · Python</div></div></div>
+<p>Built its MCP server for AI agents: auth, stdio, tool controls.</p>
+<div class="chips"><span class="chip m">5 merged</span><span class="chip">100% coverage</span></div>
+</a>
+</div>
+<div class="rev">In review:
+<a class="chip" href="https://github.com/neuml/txtai/pull/1805">txtai #1805</a>
+<a class="chip" href="https://github.com/defilantech/LLMKube/pull/2638">LLMKube #2638</a>
+<a class="chip" href="https://github.com/BerriAI/litellm/pull/52021">LiteLLM #52021</a>
+<a class="chip" href="https://github.com/treeverse/lakeFS/pull/10620">lakeFS #10620</a>
+<a class="chip" href="https://github.com/pipe-cd/pipecd/pull/7660">PipeCD #7660</a>
+</div>
 
-<section id="stack">
-  <h2>Stack</h2>
-  <dl class="stack">
-    <dt>AI</dt><dd>LLM gateways (LiteLLM), MCP / FastMCP, agent tool integration, Claude and OpenAI APIs</dd>
-    <dt>Infrastructure</dt><dd>Kubernetes (EKS), Helm, Terraform, Docker, AWS (EKS, IAM, S3, RDS, Lambda)</dd>
-    <dt>CI/CD &amp; ops</dt><dd>GitHub Actions, OIDC, Prometheus, Grafana, Loki</dd>
-    <dt>Languages</dt><dd>Go, Python (FastAPI, Django), TypeScript, Rust, SQL</dd>
-    <dt>Data</dt><dd>PostgreSQL / PostGIS, row-level security, Alembic, Redis</dd>
-  </dl>
-</section>
-</main>
+<h2 id="work">Work</h2>
+<div class="job"><b>SeedlingLabs</b><span>Jul 2025 – now · Bengaluru</span></div>
+<div class="role">Software Engineer I, Platform · AI developer platform on AWS</div>
+<div class="pts">
+<div class="pt"><b>LLM gateway</b><span>Load balancing and failover across providers</span></div>
+<div class="pt"><b>CI 3× faster</b><span>60 → 20 min across 16,000+ tests</span></div>
+<div class="pt"><b>Kubernetes</b><span>3 EKS clusters, 1.31 → 1.36, customers live</span></div>
+<div class="pt"><b>Tenant isolation</b><span>4 enterprise customers, zero-loss live migration</span></div>
+</div>
 
-<footer id="contact"><div class="wrap">
-  <h2>Contact</h2>
-  <p class="big">Open to platform, infrastructure and AI engineering roles.</p>
-  <div class="cta">
-    <a class="btn primary" href="mailto:adhikagarwal16@gmail.com">adhikagarwal16@gmail.com</a>
-    <a class="btn" href="https://github.com/adhikbuilds">github.com/adhikbuilds</a>
-  </div>
-  <p style="margin-top:32px;font-size:14px">B.E., BITS Pilani (2026)</p>
-</div></footer>
+<h2 id="projects">Projects</h2>
+<div class="proj">
+<a class="card" href="https://solum-city.vercel.app"><div class="n">Solum ↗</div><p style="color:var(--mut)">Land feasibility for 100k+ Dubai plots</p><div class="chips"><span class="chip">Python</span><span class="chip">PostGIS</span></div></a>
+<a class="card" href="https://github.com/adhikbuilds/hirelane"><div class="n">HireLane</div><p style="color:var(--mut)">Job board with an application-drafting agent</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">LLM agent</span></div></a>
+<a class="card" href="https://warmpath-eta.vercel.app"><div class="n">WarmPath ↗</div><p style="color:var(--mut)">Warm intros from relationship graphs</p><div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span></div></a>
+<a class="card" href="https://github.com/adhikbuilds/roofline"><div class="n">Roofline</div><p style="color:var(--mut)">Bangalore rent explorer with fair-rent model</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Data</span></div></a>
+</div>
+
+<footer>
+<span>B.E., BITS Pilani '26 · <a href="https://www.credly.com/badges/f2c916f8-d1a1-48b5-b230-e42e7ab3898d">Claude Certified Architect</a></span>
+<span><a href="mailto:adhikagarwal16@gmail.com">adhikagarwal16@gmail.com</a></span>
+</footer>
+</div>
 </body>
 </html>
