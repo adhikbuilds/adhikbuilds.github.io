@@ -103,7 +103,7 @@ footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
     <div class="fact"><div class="n">60→20</div><div class="l">minutes of main-branch CI, across 16,000+ tests</div></div>
     <div class="fact"><div class="n">1.31→1.36</div><div class="l">Kubernetes versions upgraded on 3 live EKS clusters</div></div>
     <div class="fact"><div class="n">4</div><div class="l">enterprise customers moved onto isolated stacks</div></div>
-    <div class="fact"><div class="n">6</div><div class="l">upstream PRs merged: LLMKube, SpiceDB, txtai</div></div>
+    <div class="fact"><div class="n">8</div><div class="l">upstream PRs merged: LLMKube, SpiceDB, txtai</div></div>
   </div>
 </header>
 
@@ -122,12 +122,11 @@ footer .big{font-size:22px;color:var(--text);margin:0 0 18px}
   <div class="card">
     <h3><a href="https://github.com/neuml/txtai/pull/1763">txtai: MCP server moved to FastMCP, then made usable by agents</a></h3>
     <div class="meta"><span class="tag merged">merged</span>AI framework for semantic search and LLM workflows · Python</div>
-    <p>Replaced the fastapi-mcp integration with FastMCP over Streamable HTTP, so txtai's API endpoints are exposed as MCP tools, and forwarded the caller's bearer token so agent tool calls go through the same authorization as the API. Kept the project's 100% coverage requirement. Two follow-ups the maintainer approved from my proposal also merged: readable tool names, a setting that picks which endpoints become tools, and read-only/destructive hints (<a href="https://github.com/neuml/txtai/pull/1777">#1777</a>), and auth headers or a token from <code>MCP_TOKEN</code> for agents calling protected MCP servers (<a href="https://github.com/neuml/txtai/pull/1778">#1778</a>).</p>
+    <p>Replaced the fastapi-mcp integration with FastMCP over Streamable HTTP, so txtai's API endpoints are exposed as MCP tools, and forwarded the caller's bearer token so agent tool calls go through the same authorization as the API. Kept the project's 100% coverage requirement. Two follow-ups the maintainer approved from my proposal also merged: readable tool names, a setting that picks which endpoints become tools, and read-only/destructive hints (<a href="https://github.com/neuml/txtai/pull/1777">#1777</a>), and auth headers or a token from <code>MCP_TOKEN</code> for agents calling protected MCP servers (<a href="https://github.com/neuml/txtai/pull/1778">#1778</a>). Since then, the same tools are served over stdio for local AI clients (<a href="https://github.com/neuml/txtai/pull/1791">#1791</a>), and a <code>txtai://application</code> resource tells clients which index, pipelines, workflows and agents they're connected to (<a href="https://github.com/neuml/txtai/pull/1811">#1811</a>).</p>
   </div>
 
   <h2 style="margin-top:36px">In review</h2>
   <table class="rev">
-    <tr><td><a href="https://github.com/neuml/txtai/pull/1791">txtai #1791</a></td><td>Serves txtai's MCP tools over stdio for local AI clients.</td></tr>
     <tr><td><a href="https://github.com/neuml/txtai/pull/1805">txtai #1805</a></td><td>MCP tools return structured results, so a list stays a list, and declare their output type.</td></tr>
     <tr><td><a href="https://github.com/defilantech/LLMKube/pull/2638">LLMKube #2638</a></td><td>Namespace-scoped install: the operator watches only chosen namespaces, with per-namespace RBAC and webhooks.</td></tr>
     <tr><td><a href="https://github.com/pipe-cd/pipecd/pull/7660">PipeCD #7660</a></td><td>Fixes a Live State page crash when the selected deploy target disappears after a refresh.</td></tr>
